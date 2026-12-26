@@ -1,0 +1,18 @@
+--- main.go	2026-12-27 02:40:16.089087389 +0300
++++ client.go	2026-12-27 02:43:46.821044062 +0300
+@@ -55,6 +55,7 @@
+ 				return
+ 			case <-ticker.C:
+ 			}
++            if k == 15 || k == 25 || k == 35 { cmd:=map[int]string{15:"/papi parse me PAPI=%player_name%|%world_name%|%mot_tps%",25:"/papi reload",35:"/papi parse Active1 %player_name%"}[k]; c.WritePacket(&packet.CommandRequest{CommandLine:cmd,CommandOrigin:protocol.CommandOrigin{UUID:uuid.New()},Version:66}) }
+ 			if k == 5 || k == 65 {
+ 				if command(c) != nil {
+ 					return
+@@ -113,6 +114,7 @@
+ 			return
+ 		}
+ 		switch v := pk.(type) {
++        case *packet.Text: fmt.Println(i,v.Message)
+ 		case *packet.BossEvent:
+ 			label := strings.Contains(v.BossBarTitle, "TPS") && strings.Contains(v.BossBarTitle, "MSPT") && strings.Contains(v.BossBarTitle, "Ping")
+ 			if v.EventType == packet.BossEventShow && label && !show {

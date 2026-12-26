@@ -1,0 +1,62 @@
+02:45:18 [main] [INFO] Loading PlaceholderAPI v1.0.0
+02:45:18 [main] [INFO] Enabling PlaceholderAPI v1.0.0
+02:45:18 [main] [INFO] [Probe] PASS registry, lists, recursion, exception isolation
+>   02:45:21 [main] [INFO] value-OK %unknown_value%
+>   02:45:28 [main] [INFO] [Probe] PASS player Active5
+>   02:45:28 [main] [INFO] [Probe] PASS player Active9
+>   02:45:28 [main] [INFO] [Probe] PASS player Active1
+>   02:45:28 [main] [INFO] [Probe] PASS player Active10
+>   02:45:28 [main] [INFO] [Probe] PASS player Active6
+> > > >   02:45:28 [main] [INFO] Active1 world 1 0 6
+>   02:45:28 [main] [INFO] Тест
+>   02:45:28 [main] [INFO] [Probe] PASS player Active7
+>   02:45:28 [main] [INFO] [Probe] PASS player Active2
+>   02:45:28 [main] [INFO] [Probe] PASS player Active8
+>   02:45:28 [main] [INFO] [Probe] PASS player Active4
+>   02:45:28 [main] [INFO] [Probe] PASS player Active3
+>   02:45:29 [main] [INFO] Ошибка чтения, сохранены предыдущие значения
+>   02:45:29 [main] [INFO] Тест
+>   02:45:48 [main] [INFO] [Probe] PASS owner cleanup
+>   02:45:55 [main] [INFO] Disabling PlaceholderAPI v1.0.0
+> 02:45:55 [main] [INFO] Server stopped in 0.1s
+5 Нет права papi.reload
+9 Нет права papi.reload
+1 Нет права papi.reload
+10 Нет права papi.reload
+6 Нет права papi.reload
+7 Нет права papi.reload
+2 Нет права papi.reload
+4 Нет права papi.reload
+8 Нет права papi.reload
+3 Нет права papi.reload
+9 PAPI=Active9|world|20.00
+5 PAPI=Active5|world|20.00
+1 PAPI=Active1|world|20.00
+10 PAPI=Active10|world|20.00
+6 PAPI=Active6|world|20.00
+7 PAPI=Active7|world|20.00
+2 PAPI=Active2|world|20.00
+8 PAPI=Active8|world|20.00
+4 PAPI=Active4|world|20.00
+3 PAPI=Active3|world|20.00
+9 Нет права papi.reload
+5 Нет права papi.reload
+1 Нет права papi.reload
+10 Нет права papi.reload
+6 Нет права papi.reload
+7 Нет права papi.reload
+2 Нет права papi.reload
+8 Нет права papi.reload
+4 Нет права papi.reload
+3 Нет права papi.reload
+9 Нет права papi.others
+5 Нет права papi.others
+1 Нет права papi.others
+10 Нет права papi.others
+6 Нет права papi.others
+7 Нет права papi.others
+2 Нет права papi.others
+8 Нет права papi.others
+4 Нет права papi.others
+3 Нет права papi.others
+02:45:55 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 10 swings 130 input 1364 radius4 10 sawMovement 0

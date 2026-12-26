@@ -1,0 +1,20 @@
+name: PlaceholderAPI
+main: ru.mot.papi.PlaceholderAPI
+version: 1.0.0
+api: ["1.0.0"]
+author: MOT-Performance
+commands:
+  papi:
+    description: Подстановка плейсхолдеров
+    usage: /papi help
+    aliases: [placeholderapi]
+    permission: papi.use
+permissions:
+  papi.use:
+    default: op
+  papi.parse:
+    default: op
+  papi.others:
+    default: op
+  papi.reload:
+    default: op
