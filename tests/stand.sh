@@ -8,7 +8,9 @@ mkdir "$root"
 cd "$(dirname "$0")/.."
 bash build.sh "$core"
 mkdir "$root/plugins"
-cp dist/*.jar "$root/plugins/"
+mkdir -p "$root/plugins/PlaceholderAPI/expansions"
+bash example/build.sh "$core" "$root/plugins/PlaceholderAPI/expansions/Welcome.jar"
+cp dist/PlaceholderAPI-2.0.0.jar "$root/plugins/"
 bash tests/probe.sh "$core" "$root/plugins/Probe.jar"
 cp "$core" "$root/MOT-source.jar"
 bash "$lab/plugin.sh" "$root"
@@ -59,3 +61,20 @@ test "$(grep -c 'Нет права papi.others' clients.log)" = 10
 for i in {1..10}; do grep -q "^$i PAPI=Active$i|world|[0-9]" clients.log; done
 if grep -E 'ERROR|AssertionError' server.log; then exit 1; fi
 echo "PASS: MOT + 10 clients"
+grep -q 'PASS PvP' server.log
+test "$(grep -c 'ASYNC Active' server.log)" = 10
+java -XX:ActiveProcessorCount=2 -Xmx2400m -jar MOT-source.jar <&3 >restart.log 2>&1 &
+pid=$!
+trap 'echo stop >&3' EXIT
+for i in {1..60}; do grep -q 'Done (' restart.log && break; sleep 1; done
+echo -e 'papi skills Active1\npapi skils Active2\npapi offline Active1 OFFLINE=%skills_kills%/%skills_blocks_placed%/%skills_online%\npapi cloud list' >&3
+sleep 1
+echo stop >&3
+wait "$pid"
+trap - EXIT
+grep -q 'Active1 | PvP: 1' restart.log
+grep -q 'Active2 | PvP: 0 | Смерти: 1' restart.log
+grep -q 'OFFLINE=1/1/false' restart.log
+grep -q 'Каталог пуст' restart.log
+if grep -E 'ERROR|AssertionError' restart.log; then exit 1; fi
+echo "PASS: restart + offline stats"

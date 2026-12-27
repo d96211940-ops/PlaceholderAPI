@@ -1,62 +1,51 @@
-02:45:18 [main] [INFO] Loading PlaceholderAPI v1.0.0
-02:45:18 [main] [INFO] Enabling PlaceholderAPI v1.0.0
-02:45:18 [main] [INFO] [Probe] PASS registry, lists, recursion, exception isolation
->   02:45:21 [main] [INFO] value-OK %unknown_value%
->   02:45:28 [main] [INFO] [Probe] PASS player Active5
->   02:45:28 [main] [INFO] [Probe] PASS player Active9
->   02:45:28 [main] [INFO] [Probe] PASS player Active1
->   02:45:28 [main] [INFO] [Probe] PASS player Active10
->   02:45:28 [main] [INFO] [Probe] PASS player Active6
-> > > >   02:45:28 [main] [INFO] Active1 world 1 0 6
->   02:45:28 [main] [INFO] Тест
->   02:45:28 [main] [INFO] [Probe] PASS player Active7
->   02:45:28 [main] [INFO] [Probe] PASS player Active2
->   02:45:28 [main] [INFO] [Probe] PASS player Active8
->   02:45:28 [main] [INFO] [Probe] PASS player Active4
->   02:45:28 [main] [INFO] [Probe] PASS player Active3
->   02:45:29 [main] [INFO] Ошибка чтения, сохранены предыдущие значения
->   02:45:29 [main] [INFO] Тест
->   02:45:48 [main] [INFO] [Probe] PASS owner cleanup
->   02:45:55 [main] [INFO] Disabling PlaceholderAPI v1.0.0
-> 02:45:55 [main] [INFO] Server stopped in 0.1s
-5 Нет права papi.reload
-9 Нет права papi.reload
-1 Нет права papi.reload
-10 Нет права papi.reload
-6 Нет права papi.reload
-7 Нет права papi.reload
-2 Нет права papi.reload
-4 Нет права papi.reload
-8 Нет права papi.reload
-3 Нет права papi.reload
-9 PAPI=Active9|world|20.00
-5 PAPI=Active5|world|20.00
-1 PAPI=Active1|world|20.00
-10 PAPI=Active10|world|20.00
-6 PAPI=Active6|world|20.00
-7 PAPI=Active7|world|20.00
-2 PAPI=Active2|world|20.00
+server.log
+03:05:46 [main] [INFO] Enabling PlaceholderAPI v2.0.0
+03:05:46 [main] [INFO] [Probe] PASS registry, lists, recursion, exception isolation
+03:05:55 [main] [INFO] [Probe] PASS player Active8
+03:05:55 [main] [INFO] [Probe] ASYNC Active8
+03:05:55 [main] [INFO] [Probe] PASS player Active3
+03:05:55 [main] [INFO] [Probe] ASYNC Active3
+03:05:55 [main] [INFO] [Probe] PASS player Active4
+03:05:55 [main] [INFO] [Probe] ASYNC Active4
+03:05:56 [main] [INFO] [Probe] PASS player Active9
+03:05:56 [main] [INFO] [Probe] PASS player Active5
+03:05:56 [main] [INFO] [Probe] ASYNC Active9
+03:05:56 [main] [INFO] [Probe] ASYNC Active5
+03:05:56 [main] [INFO] [Probe] PASS player Active10
+03:05:56 [main] [INFO] [Probe] PASS player Active1
+03:05:56 [main] [INFO] [Probe] ASYNC Active10
+03:05:56 [main] [INFO] [Probe] ASYNC Active1
+03:05:56 [main] [INFO] [Probe] PASS player Active6
+03:05:56 [main] [INFO] [Probe] ASYNC Active6
+03:05:56 [main] [INFO] [Probe] PASS player Active2
+03:05:56 [main] [INFO] [Probe] PASS player Active7
+03:05:56 [main] [INFO] [Probe] ASYNC Active2
+03:05:56 [main] [INFO] [Probe] ASYNC Active7
+03:06:16 [main] [INFO] [Probe] PASS PvP, cancelled death, time and relation
+03:06:16 [main] [INFO] [Probe] PASS owner cleanup
+03:06:23 [main] [INFO] Server stopped in 0.1s
+clients.log
 8 PAPI=Active8|world|20.00
-4 PAPI=Active4|world|20.00
-3 PAPI=Active3|world|20.00
-9 Нет права papi.reload
-5 Нет права papi.reload
-1 Нет права papi.reload
-10 Нет права papi.reload
-6 Нет права papi.reload
-7 Нет права papi.reload
-2 Нет права papi.reload
-8 Нет права papi.reload
-4 Нет права papi.reload
-3 Нет права papi.reload
-9 Нет права papi.others
-5 Нет права papi.others
-1 Нет права papi.others
-10 Нет права papi.others
-6 Нет права papi.others
-7 Нет права papi.others
-2 Нет права papi.others
-8 Нет права papi.others
-4 Нет права papi.others
-3 Нет права papi.others
-02:45:55 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 10 swings 130 input 1364 radius4 10 sawMovement 0
+3 PAPI=Active3|world|19.99
+4 PAPI=Active4|world|19.99
+5 PAPI=Active5|world|19.99
+9 PAPI=Active9|world|19.99
+1 PAPI=Active1|world|19.99
+10 PAPI=Active10|world|19.99
+6 PAPI=Active6|world|19.99
+03:05:59 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 0 swings 10 input 157 radius4 10 sawMovement 0
+2 PAPI=Active2|world|19.99
+7 PAPI=Active7|world|19.99
+03:06:04 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 0 swings 38 input 407 radius4 10 sawMovement 0
+03:06:09 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 8 swings 60 input 657 radius4 10 sawMovement 0
+03:06:14 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 10 swings 88 input 907 radius4 10 sawMovement 0
+03:06:19 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 10 swings 110 input 1157 radius4 10 sawMovement 0
+03:06:23 online 10 peak 10 joined 10 failed 0 show 10 update 10 hide 10 swings 132 input 1380 radius4 10 sawMovement 0
+restart.log
+03:06:28 [main] [INFO] Enabling PlaceholderAPI v2.0.0
+03:06:28 [main] [INFO] [Probe] PASS registry, lists, recursion, exception isolation
+03:06:29 [main] [INFO] Active1 | PvP: 1 | Смерти: 0 | K/D: 1.00 | Мобы: 0 | Время: 0 ч 0 мин 27 с
+03:06:29 [main] [INFO] Active2 | PvP: 0 | Смерти: 1 | K/D: 0.00 | Мобы: 0 | Время: 0 ч 0 мин 27 с
+03:06:29 [main] [INFO] OFFLINE=1/1/false
+03:06:29 [main] [INFO] Каталог пуст. Настройте cloud.properties
+03:06:30 [main] [INFO] Server stopped in 0.1s

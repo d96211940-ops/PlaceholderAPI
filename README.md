@@ -1,75 +1,72 @@
-# PlaceholderAPI 1.0.0 для MOT-Performance
+# PlaceholderAPI 2.0.0 · MOT-Performance
 
-Плагин заменяет маркеры в тексте по запросу Java-плагина или команды. Рассчитан на Java 21 и [MOT-Performance rc.2](https://github.com/d96211940-ops/MOT-Performance/tree/8c04be8c6a76570b95c56582fffb482afbcfb055). Расширения Bukkit и eCloud не поддерживаются. Для работы не нужны ServerKit, MotPerf или база данных.
+Плагин для [MOT-Performance rc.2](https://github.com/d96211940-ops/MOT-Performance/tree/8c04be8c6a76570b95c56582fffb482afbcfb055), Java 21, API Nukkit 1.0.0. Подставляет данные в строки, списки, табло и меню по вызову из плагина. Не перехватывает сообщения и команды других плагинов. Bukkit-расширения и Java eCloud несовместимы.
 
-## Установка
+**[Скачать JAR](dist/PlaceholderAPI-2.0.0.jar)** · [Статистика Skills](docs/SKILLS.md) · [Все ключи](docs/KEYS.md) · [Java API](docs/API.md) · [Тесты](docs/TESTING.md)
 
-1. Остановите сервер. Скопируйте только [PlaceholderAPI-1.0.0.jar](dist/PlaceholderAPI-1.0.0.jar) в plugins. Уберите другие версии плагина с тем же именем.
-2. Запустите сервер. В консоли выполните `papi parse server %custom_brand% | %server_online% | %mot_tps%`.
-3. В игре от имени OP выполните `/papi parse me %player_name% | %player_ping% ms | %world_name%`.
-4. Чтобы выводить значения в табло, чате или меню, подключите API в плагине, который формирует этот текст. Автоматического перехвата чата нет.
+## Установка и обновление
+
+1. Остановите сервер и сохраните резервную копию plugins/PlaceholderAPI. Уберите JAR версии 1.0.0 из plugins. Оставьте существующий constants.properties.
+2. Скопируйте в plugins только PlaceholderAPI-2.0.0.jar. Включите сервер. MotPerf, ServerKit, сеть и отдельная БД для запуска не нужны.
+3. Проверьте с OP в игре
+
+```text
+/papi skills me
+/papi parse me %player_name% | %skills_kills% / %skills_deaths% | %skills_playtime_clock%
+/papi parse me %bedrock_version% %bedrock_transport% %mot_tps% TPS
+/papi parse me %math_{player_health}/{player_max_health}*100%%
+/papi placeholders skills
+```
+
+В консоли используйте `papi parse server %server_online% %mot_tps%`. Маркеры без данных сохраняются. TPS и MSPT ядра появляются после первого окна из 20 тиков, p95 и p99 плагина после 200 тиков. При откате верните прежний JAR и резервную копию, сохранив отдельно накопленную статистику.
 
 ## Команды
 
-Алиас — `/placeholderapi`. По умолчанию все права у OP. Для любой команды нужно `papi.use`. В консоли уберите начальный слеш.
+Алиасы /papi и /placeholderapi. Все права по умолчанию у OP. Любая команда требует papi.use. Дополнительные права перечислены ниже.
 
-| Команда | Действие | Дополнительно |
+| Подкоманда | Действие | Дополнительные права |
 |---|---|---|
-| /papi help | Подсказка | — |
-| /papi list | Зарегистрированные префиксы | — |
-| /papi info [id] | Версия или владелец расширения | — |
-| /papi parse me <текст> | Текущий игрок | papi.parse |
-| /papi parse server <текст> | Без игрока | papi.parse |
-| /papi parse <ник> <текст> | Точное имя онлайн-игрока | papi.parse и papi.others |
-| /papi reload | Перечитать константы | papi.reload |
+| help, version, list, info [id] | Версия, список, владелец, метаданные | — |
+| placeholders <id>, search <часть> | Справочник и поиск | — |
+| parse <me\|server\|ник> <текст> | Подстановка для игрока или сервера. --null равен server | papi.parse |
+| skills [me\|ник\|UUID], skils | Сводка, включая офлайн | papi.parse |
+| offline <ник\|UUID> <текст> | Подстановка по сохранённому профилю | papi.parse + papi.others |
+| parserel <me\|ник> <me\|ник> <текст> | Наблюдатель и цель | papi.parse |
+| test <текст> | Результат и микросекунды | papi.parse |
+| bcparse <me\|server\|ник> <текст> | Отправить результат всем | papi.parse + papi.broadcast |
+| reload | Перечитать настройки, сбросить кеш | papi.reload |
+| register <файл.jar>, unregister <id>, reload <id> | Загрузить, выгрузить или перезапустить внешний модуль | papi.admin |
+| stats, timings, cache clear, dump | Статистика, сброс кеша, локальный dump.txt | papi.admin |
+| cloud list, cloud info <ID> | Посмотреть локальный каталог | papi.admin |
+| cloud download <ID> confirm | Скачать в downloads с проверкой SHA-256 | papi.admin, только консоль |
 
-Не выдавайте право parse игрокам, если сторонние расширения возвращают служебные сведения. Команда доступна всем поставщикам данных в реестре. Передавайте в API только доверенные шаблоны, особенно если результат используется в командах.
+Для выбора игрока по нику или UUID дополнительно нужно papi.others. Для себя используйте me. Не давайте доступ к произвольному разбору шаблонов, если установленные расширения показывают закрытые сведения. Подстановка не исполняет введённые команды.
 
-## Справочник
+## Конфигурация
 
-Каждое имя ниже обрамляется процентами. Например, `%player_health%/%player_max_health%`.
+Все файлы в plugins/PlaceholderAPI читаются как Java Properties в UTF-8. Меняйте их на диске и выполняйте /papi reload. При ошибке чтения или проверки новые настройки не применяются. Расширения перезагружаются отдельно.
 
-| Имена | Значения в том же порядке |
-|---|---|
-| player_name, player_displayname, player_uuid | Ник, отображаемое имя, UUID |
-| player_health, player_max_health, player_food | Здоровье, максимум, сытость |
-| player_level, player_gamemode, player_ping | Уровень опыта, номер режима, задержка в мс |
-| player_x, player_y, player_z | Координаты блока с округлением вниз |
-| player_world, world_name | Имя текущего мира |
-| world_online, world_time | Онлайн мира, игровое время в тиках |
-| player_radius, mot_requested_radius, mot_limit | Текущий радиус, запрос клиента и адаптивный предел в чанках. Ноль у предела означает отсутствие ограничения |
-| mot_label | Строка ядра с цветом, TPS, MSPT и пингом |
-| server_online, server_max_players, server_worlds, server_motd | Онлайн, слоты, число миров, MOTD |
-| server_memory_used, server_memory_max | Используемая и максимальная память кучи JVM в МиБ |
-| server_tps | Значение Server.getTicksPerSecond() |
-| mot_tps, mot_mspt, mot_percent | Последнее окно из 20 тиков, среднее время тика в мс, процент от 20 TPS |
-| custom_brand | Константа из файла |
-
-При контексте server доступны server_*, custom_* и три числовых показателя mot_*. Остальные встроенные ключи требуют игрока. До первого замера метрики TickSample останутся в тексте.
-
-## Собственные значения
-
-В `plugins/PlaceholderAPI/constants.properties` (UTF-8) добавьте отдельными строками
+- [config.properties](resources/config.properties) хранит периоды сохранения и кеша, кадры анимации, условия. Кеш настраивается по полному имени ключа в тиках. Без настройки результат вычисляется каждый раз. Не кешируйте быстро изменяющиеся данные.
+- [constants.properties](resources/constants.properties) хранит константы. Запись site=unmine.ru даёт %custom_site%.
+- [messages.properties](resources/messages.properties) меняет сообщения об отказе, поиске игрока и перезагрузке.
+- [cloud.properties](resources/cloud.properties) хранит утверждённые администратором ссылки и контрольные суммы. Изначально пуст. Нет автоматических скачиваний, установки и подключения к публичному каталогу.
+- skills.properties создаётся автоматически. Не редактируйте его при работающем сервере.
 
 ```properties
-brand=UNMINE
-site=unmine.ru
+animation.logo=5|§dU§fNMINE|§fU§dN§fMINE
+condition.ping_status=player_ping|<=|80|§aХороший|§cВысокий
 ```
 
-Выполните `/papi reload`. Теперь доступны `%custom_brand%` и `%custom_site%`. Регистр ключей констант важен. Файл читается как Java Properties. Последняя запись при повторе ключа побеждает. Подстановка одноуровневая. Недопустимое имя или ошибка чтения сохраняют предыдущие значения.
+Вызовите %animation_logo% и %condition_ping_status%. Для движения анимации потребитель должен обновлять текст. Условия сравнивают число с порогом через <, <=, >, >=, ==, !=. Для нескольких границ можно создать отдельные ключи. Кадры и результаты условий возвращаются буквально.
 
-## Разработка
+## Сборка
 
-- [Java API и пример](docs/API.md)
-- [Задание для генерации плагина](docs/PROMPT.md)
-- [Стенд и результаты](docs/TESTING.md)
-- [Контрольная сумма](dist/SHA256SUMS)
-
-Для сборки нужны Bash, JDK 21 и sha256sum. Из корня проекта запустите
+Нужны Bash, JDK 21, sha256sum и собранное ядро. Запустите из корня проекта
 
 ```bash
-bash build.sh /path/to/MOT-Performance.jar
+bash build.sh /path/MOT-Performance.jar
 (cd dist && sha256sum -c SHA256SUMS)
+bash example/build.sh /path/MOT-Performance.jar /tmp/Welcome.jar
 ```
 
-Скрипт собирает плагин в dist и выполняет проверки парсера. Ядро в артефакт не входит.
+Сборка запускает автономные тесты. Для изменения списка ключей предусмотрен генератор tests/keys.py. [Исходное задание](docs/PROMPT.md) относится к версии 1.0.0.

@@ -1,6 +1,6 @@
 name: PlaceholderAPI
 main: ru.mot.papi.PlaceholderAPI
-version: 1.0.0
+version: 2.0.0
 api: ["1.0.0"]
 author: MOT-Performance
 commands:
@@ -17,4 +17,8 @@ permissions:
   papi.others:
     default: op
   papi.reload:
+    default: op
+  papi.admin:
+    default: op
+  papi.broadcast:
     default: op
